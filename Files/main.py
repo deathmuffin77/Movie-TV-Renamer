@@ -36,8 +36,9 @@ def fileNameDecoder(fileName): #returns IMDB ID, Season num, Episode num
   
 def createJSON(TVID,season,APIKEY): #checks if show's season JSON exists, if doesn't pulls from API, returns JSON path
    fileName=TVID+"season"+season+".json"
-
-   episodeJSONpath=(Path("/Users/Ian/Desktop/Title Grabber/Logs/"+fileName))
+   parentpath=Path(__file__).resolve().parent
+   episodeJSONpath=parentpath.parent / "Logs" / fileName
+   #episodeJSONpath=(Path("/Users/Ian/Desktop/Title Grabber/Logs/"+fileName))
    
    if episodeJSONpath.is_file():
         print("JSON Exists...   " + TVID +" Season " + season)
@@ -60,7 +61,7 @@ def createJSON(TVID,season,APIKEY): #checks if show's season JSON exists, if doe
         res = conn.getresponse()
         data = res.read()
         
-        with open(f'C:/Users/Ian/Desktop/Title Grabber/Logs/{fileName}', 'w') as f:
+        with open(episodeJSONpath, 'w') as f:
                     f.write(data.decode("utf-8"))
         print(episodeJSONpath)
         return episodeJSONpath
@@ -113,6 +114,8 @@ def movieRename(fileName): #renames movie files
         breakC=breakC+1
         if breakC==4:
             break
+    if newNameList[0]==" ":
+        del newNameList[0]
     newName="".join(newNameList)+year
     return newName
 
@@ -150,7 +153,8 @@ def tvRename(fileName, episodeTitle): #renames TV files
     for i in range(len(episodeTitle)):
      if episodeTitle[i]!="/" and episodeTitle[i]!=":" and episodeTitle[i]!="?" and episodeTitle[i]!='"':
         episodeTitle1=episodeTitle1+episodeTitle[i]
-        
+    if newNameList[0]==" ":
+        del newNameList[0]
     newName="".join(newNameList)+year+" "+"".join(newNameList2)+" "+episodeTitle1
     return (newName)
 
@@ -181,7 +185,7 @@ def main():
         else:
          array=movieRename(fileName)+file.suffix
          newFilePath=Path(file.parent, f"{array}{file.suffix}")
-         moveFilePath=tvpath / array
+         moveFilePath=moviepath / array
          if moveFilePath.is_file()==False:
             file.rename(newFilePath)
             newFilePath.replace(moveFilePath)
