@@ -124,12 +124,19 @@ def tvRename(fileName, episodeTitle): #renames TV files
     newNameList2=[]
     year=""
     yearFloat=True
+    var=0                       ##
     for char in range(len(fileName)):
+      if var==1:                ##
+        var=2                   ##
+        continue                ##
       if(char<=9):
         if fileName[char+1].isalpha()==False:
          continue
       if fileName[char].isalpha() and yearFloat==True:
-        if fileName[char-1].isalpha():
+        if fileName[char]=="i" and fileName[char+1]=="j":   ###
+          var=1                                             ###
+          continue                                          ###
+        elif fileName[char-1].isalpha():                    ###
           newNameList.append(fileName[char]) 
         else:
           newNameList.append(fileName[char].upper())
